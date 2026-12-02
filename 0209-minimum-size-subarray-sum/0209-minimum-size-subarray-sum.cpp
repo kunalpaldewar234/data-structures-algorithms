@@ -1,25 +1,29 @@
 class Solution {
 public:
     int minSubArrayLen(int target, vector<int>& nums) {
-        int low =0;
-        int high =0;
-        int res = INT_MAX;
-        int sum =0;
-        
-        while(high<nums.size()){
-            sum = sum + nums[high];
+        int n = nums.size();
+        int sum = 0;
+        int low = 0;
+        int high = 0;
+        int ans = INT_MAX;
+        while(high<n){
+           sum += nums[high];
+           
+
             while(sum >= target){
-                int len = high - low+1;
-                res = min(res,len);
-                sum = sum - nums[low];
+                sum -= nums[low];
+                ans = min(ans,high-low+1);
                 low++;
             }
+           
+            
             high++;
         }
-         return (res == INT_MAX) ? 0 : res;
+
+        if (ans == INT_MAX){
+            return 0;
+        }else{
+            return ans;
+        }
     }
 };
-
-// Synced seamlessly with LeetHub Pro
-// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
-// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
